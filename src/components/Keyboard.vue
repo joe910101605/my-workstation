@@ -284,7 +284,7 @@
 			padding: 0;
 		}
 		.keyboard{
-      font-size:12px;
+      /* font-size:12px; */
 			width: 77em;
 			/* height: 100%; */
 			background: #1d1c1c;
@@ -363,7 +363,7 @@
 		.keyboard .logo .status{
 			width: 50%;
 			height: 50%;
-			border: 1px solid #8f8e8e;
+			border: 0.1em solid #8f8e8e;
 			margin: 0.5em auto;
 			display: flex;
 			border-radius: 0.3em;

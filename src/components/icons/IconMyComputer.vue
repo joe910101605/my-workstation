@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-    fontSize?: {
-        type: string,
-        default: '1em'
-    }
+   
 }>()
 
 import { computed, ref,onMounted  } from 'vue';
@@ -12,7 +9,7 @@ import { computed, ref,onMounted  } from 'vue';
 </script>
 
 <template>
-    <div class="mycomputer-icon" :style="`font-size: ${fontSize}`">			
+    <div class="mycomputer-icon" >			
         <div class="screen"></div>
         <div class="support"></div>
         <div class="base"></div>
@@ -25,6 +22,7 @@ import { computed, ref,onMounted  } from 'vue';
             flex-direction: column;
 			align-items: center;
 			justify-content: center;
+            font-size: 0.5em;
 		}
         .mycomputer-icon .screen{
             width:11em;

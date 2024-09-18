@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-    fontSize?: {
-        type: string,
-        default: '1em'
-    }
+   
 }>()
 
 import { computed, ref,onMounted  } from 'vue';
@@ -12,7 +9,7 @@ import { computed, ref,onMounted  } from 'vue';
 </script>
 
 <template>
-    <div class="chrome-icon" :style="`font-size: ${fontSize}`">			
+    <div class="chrome-icon">			
         <div class="out">
             <div class="red"></div>
             <div class="green"></div>
@@ -26,6 +23,7 @@ import { computed, ref,onMounted  } from 'vue';
 <style scoped>    
 		.chrome-icon{
             position: relative;
+            font-size: 1em;
 		}
 
         .chrome-icon .out{

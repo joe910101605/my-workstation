@@ -14,7 +14,7 @@ const props =defineProps<{
 		type: string,
 		default: '未命名'
 	},
-	source:{
+	source?:{
 		type: string,
 		default: ''
 	},

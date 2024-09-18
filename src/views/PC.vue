@@ -8,7 +8,6 @@ import System from '@/components/System.vue';
 import { h, onMounted, ref } from 'vue';
 import SystemDeskopItem from '@/components/SystemDeskopItem.vue';
 import IconChrome from '@/components/icons/IconChrome.vue';
-import window from '@/components/app/Window.vue';
 import IconNotepad from '@/components/icons/IconNotepad.vue';
 import browserContent from '@/components/app/BrowserContent.vue';
 const system = ref(null);
@@ -19,38 +18,52 @@ function keyChange(keys: number[]) {
 onMounted(() => {
   system.value = h(System, {fontSize: '0.5rem'});
 });
+
+    function handleResize() {
+			
+			// 设置根元素的字体大小
+      const fontSize=window.innerWidth / 100;
+			
+			document.documentElement.style.setProperty('font-size', fontSize+'px');
+
+		}
+    
+		window.onresize = handleResize;
+		handleResize();
+    
 </script>
 <template>
   <div class="pc" oncontextmenu="return false">
     
-    <!-- <div style="position: absolute;top:7rem">
+    <div style="position: absolute;">
       <Desk></Desk>
     </div>
-    <div>
+    <div style="position: relative; ">
         <Monitor :system-content="system"></Monitor>
     </div>
     <div style="
       transform: rotateX(60deg);scale: 0.5;
       display: flex;
-      margin-left: 15rem;
+      margin-left: 15em;
+      margin-top: -8em;
     ">
       <Keyboard @change="keyChange"></Keyboard>
-      <div style="width: 30rem;
-                  height: 20rem;
+      <div style="width: 30em;
+                  height: 20em;
                   background-color: #3d3c3c;
-                  border-radius: 1.5em;margin-left: 4rem;
+                  border-radius: 1.5em;margin-left: 4em;
     ">
         <Mouse></Mouse>
       </div>
-    </div> -->
-    <System fontSize="1.5rem"></System>
+    </div>
+    <!-- <System fontSize="1.5rem"></System> -->
     <!-- <browserContent/> -->
     
   </div>
 </template>
 
 <style>
-@media (min-width: 1024px) {
+/* @media (min-width: 1024px) { */
   .pc {
     width: 100%;
     height: 100%;
@@ -59,8 +72,9 @@ onMounted(() => {
     justify-content: center;
     align-items: center;
     /* background: black; */
-		perspective:1600px;
+		perspective:110em;
     position: relative;
+    font-size: 1rem;
   }
-}
+/* } */
 </style>

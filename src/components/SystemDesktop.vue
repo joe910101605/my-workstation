@@ -17,10 +17,24 @@ import IconChrome from './icons/IconChrome.vue';
 import IconNotepad from './icons/IconNotepad.vue';
 
 import NotepadContent from './app/NotepadContent.vue';
-import browserContent from './app/BrowserContent.vue';
+import BrowserContent from './app/BrowserContent.vue';
+
+const iconNotepad=ref(null);
+const notepadContent =ref(null);
+
+const iconMyComputer=ref(null);
+const iconDir=ref(null);
+const iconChrome=ref(null);
+const browserContent=ref(null);
 
 const nowTime = ref(dayjs());
 onMounted(() => {
+	iconNotepad.value=h(IconNotepad, {});
+	notepadContent.value=h(NotepadContent, {});
+	iconMyComputer.value=h(IconMyComputer, {});
+	iconDir.value=h(IconDir, {});
+	iconChrome.value=h(IconChrome, {});
+	browserContent.value=h(BrowserContent, {});
 });
 
 function click(source: string){
@@ -35,11 +49,15 @@ function click(source: string){
 			<div class="desktop">
 				<div class="content">
 					<div class="itemlist">
-						<SystemDeskopItem :icon="h(IconMyComputer, {fontSize: '0.5em'})" iconSrc="" title="此电脑" source="http://www.baidu.com"/>						
+						<!-- <SystemDeskopItem :icon="h(IconMyComputer, {fontSize: '0.5em'})" iconSrc="" title="此电脑" source="http://www.baidu.com"/>						
 						<SystemDeskopItem iconSrc="https://vscode.dev/static/stable/favicon.ico" title="vs code" source="https://vscode.dev/?vscode-lang=zh-cn" />
-						<SystemDeskopItem :icon="h(IconDir, {fontSize: '1em'})" iconSrc="" title="新建文件夹（1）" @click="click"/>		
-						<SystemDeskopItem :icon="h(IconChrome, {fontSize: '1em'})" iconSrc="" title="chrome" :content="h(browserContent, {fontSize: '1em'})"/>
-						<SystemDeskopItem :icon="h(IconNotepad, {fontSize: '1em'})" iconSrc="" title="记事本" :content="h(NotepadContent,{fonSize: '1em'})"/>
+						<SystemDeskopItem :icon="h(IconDir, {})" iconSrc="" title="新建文件夹（1）" @click="click"/>		
+						<SystemDeskopItem :icon="h(IconChrome, {})" iconSrc="" title="chrome" :content="h(browserContent, {})"/>
+						<SystemDeskopItem :icon="iconNotepad" iconSrc="" title="记事本" :content="notepadContent"/> -->
+						<SystemDeskopItem :icon="iconMyComputer" iconSrc="" title="此电脑" source="http://www.baidu.com"/>
+						<SystemDeskopItem :icon="iconDir" iconSrc="" title="新建文件夹（1）" @click="click"/>		
+						<SystemDeskopItem :icon="iconChrome" iconSrc="" title="chrome" :content="browserContent"/>
+						<SystemDeskopItem :icon="iconNotepad" iconSrc="" title="记事本" :content="notepadContent"/>
 					</div>
 
 				</div>
@@ -98,7 +116,7 @@ function click(source: string){
 			flex-direction: row;
 			background-color: #ffffff60;
 			color: #fff;
-			border: 1px solid #555;
+			border: 0.1em solid #555;
 		}
 		.system-desktop .desktop .taskbar .startbutton{
 			width: 3em;

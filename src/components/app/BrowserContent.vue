@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref,provide } from 'vue';
 const props =defineProps<{
-	text:{
+	text?:{
 		type: string,
 		default: '未命名'
 	}
@@ -46,6 +46,7 @@ const text = ref(props.text)
 		.browser-content{
 			width: 100%;
 			height: 100%;
+			font-size: 1em;
 		}
 		.browser-content .toolbar{
 			width: 100%;
@@ -99,7 +100,8 @@ const text = ref(props.text)
 			justify-content: flex-start;
 			/* border-bottom: 1px solid #ccc; */
 			/* padding: 3em; */
-			background-color: #cccccc96;
+			background-color: #22222280;
+			color: white;
 		}
 		.browser-content .content .head div{
 			margin: 0 1em;
@@ -129,7 +131,7 @@ const text = ref(props.text)
 			width: 50%;
 			/* width: 30em; */
 			display: flex;
-			font-size: 2em;
+			font-size: 1.7em;
 			margin-top: 5em;
 		}
 		.browser-content .content .body .search input{

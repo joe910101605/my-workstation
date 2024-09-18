@@ -31,3 +31,7 @@ npm run dev
 ```sh
 npm run build
 ```
+
+npm start
+
+访问 /pc

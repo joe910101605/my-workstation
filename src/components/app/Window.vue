@@ -99,20 +99,26 @@ defineExpose({
 			display: flex;
 			flex-direction: column;
 			position: absolute;
+			font-size: 1.1em;
+			border: 0.1em solid #666;
+			border-radius: 1em;
+			overflow: hidden;
 		}
 		.window .header{
 			width: 100%;
-			height: 2em;
-			background-color: #333;
+			height: 3em;
+			/* background-color: #333; */
 			display: flex;
 			align-items: center;
 			justify-content: space-between;
 			padding: 0 10px;
+			background-color: #333;
 		}
 		.window .header .icon{
 			/* width: 20px;
 			height: 20px;
 			background-color: #fff;	 */
+			font-size: 0.3em;
 			display: flex;
 		}
 		.window .header .text{
@@ -122,7 +128,7 @@ defineExpose({
 		.window .content{
 			/* width: 100%; */
 			height: calc(100% - 2em);
-			background-color: #929090;
+			/* background-color: #929090; */
 		}
 		
 		.window .header .buttons{
@@ -130,11 +136,11 @@ defineExpose({
 		}
 		.window .header .buttons .button{
 			width: 1.5rem;
-			line-height: 1.8rem;
-			margin-right: 5px;
+			/* line-height: 3rem; */
+			margin-right: 1em;
 			display: flex;
 			justify-content: center;
-			font-size: 1.5em;
+			font-size: 2em;
 			color: #fff;
 			cursor: pointer;
 			font-weight: bolder;

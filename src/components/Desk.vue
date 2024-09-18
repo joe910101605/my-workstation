@@ -20,72 +20,68 @@ import { computed, ref } from 'vue';
 </template>
 
 <style scoped>
-    	html{
-			margin: 0;
-			padding: 0;
-			font-size: 18px;
-		}
+ 
 		.desk{
-			font-size: 12px;
-			width: 100vw;
-			height: 100vh;
+			width: 80em;
+			height: 40em;
 			/* background-color: #313131; */
 			position: relative;
 			display: flex;
 			justify-content: center;
-			align-items: center;						
-			perspective:100rem;
+			align-items: center;	
+			perspective:110em;
+			margin-top: 10em;
 		}
 		.desk .desktop{
-			width: 100rem;
-			height: 40rem;
+			width: 100%;
+			height: 100%;
 			background-color: #d6d6d6;
-			border-radius: 0.5rem;
+			border-radius: 0.5em;
 			position: relative;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			box-shadow: -0.2rem 3rem 2rem #313131;
+			box-shadow: -0.2em 3em 2em #313131;
 			transform:rotateX(60deg);
 		}
 
 		.desk .legs{
-			width: 100rem;
+			width: 100em;
 			position: absolute;
-			margin-top: 10rem;
+			/* margin-top: 10em; */
 			/* display: flex; */
 		}
 
 		.desk .deskleg{
 			background-color: #d6d6d6;
-			border-radius: 0.5rem;
+			border-radius: 0.5em;
 			display: flex;
 			justify-content: center;
 			align-items: center;
-			box-shadow: -0.1rem 2rem 1rem #313131;
+			box-shadow: -0.1em 2em 1em #313131;
 			/* transform:rotateX(60deg); */
 			position: absolute;
 		}
 		.desk .leg-back-left{
-			width: 4rem;
-			height: 12rem;
-			left:10rem;
+			width: 3em;
+			height: 19em;
+			left:16em;
 
 		}
 		.desk .leg-back-right{
-			width: 4rem;
-			height: 12rem;
-			left:85rem;
+			width: 3em;
+			height: 19em;
+			left:80em;
 		}
 		.desk .leg-front-left{
-			width: 5rem;
-			height: 25rem;
-			left:0rem;
+			width: 4em;
+			height: 25em;
+			left:10em;
 		}
 		.desk .leg-front-right{
-			width: 5rem;
-			height: 25rem;
-			left:95rem;
+			width: 4em;
+			height: 25em;
+			left:85em;
 
 		}
 	

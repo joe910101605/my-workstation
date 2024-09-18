@@ -11,7 +11,7 @@ import { computed, ref,onMounted  } from 'vue';
 import dayjs from 'dayjs';
 import SystemStarting from './SystemStarting.vue';
 import SystemDesktop from './SystemDesktop.vue';
-const starting = ref(false);
+const starting = ref(true);
 onMounted(() => {
 	starting.value = true;
 })

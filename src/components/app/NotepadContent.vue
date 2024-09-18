@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref,provide } from 'vue';
 const props =defineProps<{
-	text:{
+	text?:{
 		type: string,
 		default: '未命名'
 	}
@@ -30,6 +30,7 @@ const text = ref(props.text)
 			height: 100%;
 			display: flex;
 			flex-direction: column;
+			font-size: 1em;
 		}
 		.notepad-content .menus{
 		    height: 2em;
@@ -42,7 +43,7 @@ const text = ref(props.text)
 		.notepad-content .text{
 			flex: 1;
 			background-color: #fff;
-			border: 1px solid #ccc;
+			border: 0.1em solid #ccc;
 			box-sizing: border-box;
 		}
 
@@ -51,8 +52,7 @@ const text = ref(props.text)
 			height: 100%;
 			border: none;
 			outline: none;
-			font-size: 16px;
-			padding: 10px;
+			padding: 0.8em;
 			box-sizing: border-box;
 			resize: none;
 		}

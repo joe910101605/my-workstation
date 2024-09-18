@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-    fontSize?: {
-        type: string,
-        default: '1em'
-    }
+   
 }>()
 
 import { computed, ref,onMounted  } from 'vue';
@@ -12,7 +9,7 @@ import { computed, ref,onMounted  } from 'vue';
 </script>
 
 <template>
-    <div class="dir-icon" :style="`font-size: ${fontSize}`">			
+    <div class="dir-icon">			
         <div class="top"></div>
         <div class="body"></div>
     </div>
@@ -24,6 +21,7 @@ import { computed, ref,onMounted  } from 'vue';
             flex-direction: column;
 			align-items: start;
 			justify-content: start;
+            font-size: 1em;
 		}
         .dir-icon .top{
             width:2.2em;

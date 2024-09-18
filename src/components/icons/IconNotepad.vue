@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-    fontSize?: {
-        type: string,
-        default: '1em'
-    }
+
 }>()
 
 import { computed, ref,onMounted  } from 'vue';
@@ -12,7 +9,7 @@ import { computed, ref,onMounted  } from 'vue';
 </script>
 
 <template>
-    <div class="notepad-icon" :style="`font-size: ${fontSize}`">			
+    <div class="notepad-icon" >			
         <div class="paper">
             <div class="dings">
 				<div class="ding"></div>
@@ -39,6 +36,7 @@ import { computed, ref,onMounted  } from 'vue';
 			height: 6em;
 			display: flex;
 			margin:auto;
+			font-size: 1em;
 		}
 		.notepad-icon .paper{
 			width: 100%;
