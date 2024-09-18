@@ -11,12 +11,20 @@ import IconChrome from '@/components/icons/IconChrome.vue';
 import IconNotepad from '@/components/icons/IconNotepad.vue';
 import browserContent from '@/components/app/BrowserContent.vue';
 const system = ref(null);
+const fullScreen = ref(false);
 function keyChange(keys: number[]) {
   // console.log(keys);
 }
 
 onMounted(() => {
   system.value = h(System, {fontSize: '0.5rem'});
+  
+  window.addEventListener('keydown', (e) => {
+    console.log(e.key);
+    if (e.key === 'Escape') {
+      fullScreen.value = !fullScreen.value;
+    }      
+  })
 });
 
     function handleResize() {
@@ -35,28 +43,33 @@ onMounted(() => {
 <template>
   <div class="pc" oncontextmenu="return false">
     
-    <div style="position: absolute;">
-      <Desk></Desk>
-    </div>
-    <div style="position: relative; ">
-        <Monitor :system-content="system"></Monitor>
-    </div>
-    <div style="
-      transform: rotateX(60deg);scale: 0.5;
-      display: flex;
-      margin-left: 15em;
-      margin-top: -8em;
-    ">
-      <Keyboard @change="keyChange"></Keyboard>
-      <div style="width: 30em;
-                  height: 20em;
-                  background-color: #3d3c3c;
-                  border-radius: 1.5em;margin-left: 4em;
-    ">
-        <Mouse></Mouse>
-      </div>
-    </div>
-    <!-- <System fontSize="1.5rem"></System> -->
+    <template  v-if="!fullScreen">
+        <div style="position: absolute;">
+          <Desk></Desk>
+        </div>
+        <div style="position: relative; ">
+            <Monitor :system-content="system"></Monitor>
+        </div>
+        <div style="
+          transform: rotateX(60deg);scale: 0.5;
+          display: flex;
+          margin-left: 15em;
+          margin-top: -8em;
+        ">
+          <Keyboard @change="keyChange"></Keyboard>
+          <div style="width: 30em;
+                      height: 20em;
+                      background-color: #3d3c3c;
+                      border-radius: 1.5em;margin-left: 4em;
+        ">
+            <Mouse></Mouse>
+          </div>
+        </div>
+    </template>
+    <template v-else>
+      <System fontSize="1.5rem"></System>
+    </template>
+    <!--  -->
     <!-- <browserContent/> -->
     
   </div>
