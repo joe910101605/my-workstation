@@ -13,7 +13,8 @@ import browserContent from '@/components/app/BrowserContent.vue';
 import notebook from '@/components/Notebook.vue';
 import cup from '@/components/Cup.vue';
 import electricFan from '@/components/ElectricFan.vue';
-const system = ref(null);
+import type { sys } from 'typescript';
+const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
   // console.log(keys);
@@ -29,12 +30,13 @@ onMounted(() => {
     }      
   })
 });
+const fontSizeGlobal = ref(0);
 
     function handleResize() {
 			
 			// 设置根元素的字体大小
       const fontSize=window.innerWidth / 100;
-			
+			fontSizeGlobal.value=fontSize;
 			document.documentElement.style.setProperty('font-size', fontSize+'px');
 
 		}
@@ -45,16 +47,16 @@ onMounted(() => {
 </script>
 <template>
   <div class="pc" oncontextmenu="return false">
-    
+    {{  }}
     <template  v-if="!fullScreen">
         <div style="position: absolute;">
           <Desk></Desk>
         </div>
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
-          <notebook :system-content="system"></notebook>
+          <notebook v-if="system" :system-content="system"></notebook>
         </div>
         <div style="position: relative;display: flex;align-items: flex-end; ">
-            <Monitor :system-content="system"></Monitor>
+            <Monitor v-if="system" :system-content="system"></Monitor>
             <cup/>
         </div>        
         <div style="

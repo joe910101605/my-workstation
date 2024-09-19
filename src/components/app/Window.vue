@@ -35,7 +35,7 @@ const title=ref('未命名');
 function closeWinow(){
 	show.value=false;
 }
-const showWindow=(par)=>{
+const showWindow=(par:any)=>{
 	show.value=true;
 	source.value=par.source;
 	content.value=par.content;

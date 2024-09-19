@@ -1,8 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-	systemContent:{
-		type: object,
-	}
+	systemContent:object
 }>()
 
 import { computed, ref } from 'vue';

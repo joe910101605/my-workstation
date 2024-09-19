@@ -79,7 +79,7 @@ defineProps<{
 		position: absolute;
 		width: 0.5em;
 		height: 2em;
-		background-color: white;
+		background-color: rgb(214, 214, 214);
 		border-radius: 0.5em;
 		margin-left: 0.4em;
 		margin-top: 0.5em;

@@ -1,16 +1,14 @@
 <script setup lang="ts">
       const props= defineProps<{
         msg?: string;
-        full?:{
-          type:boolean,
-          default:true
-        }
+        full?:boolean;
       }>()
       
       const emit = defineEmits<{
         (e: 'change', keyCodes: number[]): void
       }>();
 
+import type { Ref } from 'vue';
       import { watch, watchEffect } from 'vue';
       import { mergeProps } from 'vue';
       import { onMounted } from 'vue';
@@ -27,7 +25,7 @@
         width2?:number,
       }
 
-        const buttons:keyPros[][] = ref([[]]);
+        const buttons:Ref<keyPros[][]> = ref([[]]);
         const buttonsFull:keyPros[][] = [
     [
         {text:"Esc",keyCode:  27 },

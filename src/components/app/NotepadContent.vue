@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { ref,provide } from 'vue';
 const props =defineProps<{
-	text?:{
-		type: string,
-		default: '未命名'
-	}
+	text?:string
 }>()
 const text = ref(props.text)
 </script>

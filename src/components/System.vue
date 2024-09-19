@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-	fontSize: {
-		type: string,
-		default: '1rem'
-	}
+	fontSize: string
 }>()
 
 import { watch } from 'vue';

@@ -1,36 +1,25 @@
 <script setup lang="ts">
+import type { Ref } from 'vue';
 import window from './app/Window.vue';
 import { ref } from 'vue';
 const props =defineProps<{
-	icon:{
-		type: object,
-		default: ''
-	},
-	iconSrc:{
-		type: string,
-		default: ''
-	},
-	title:{
-		type: string,
-		default: '未命名'
-	},
-	source?:{
-		type: string,
-		default: ''
-	},
-	content:{
-		type: object,
-		default: ''
-	}
+	icon:object,
+	iconSrc:string,
+	title:string,
+	source?:string,
+	content?:object
 }>()
-const myWindow = ref(null);
+interface WindowComponent {
+	showWindow({}): void;
+   }
+const myWindow:Ref<WindowComponent> = ref({} as WindowComponent);
 
 // const emit = defineEmits<{
 // 	(e: 'clickme', source: string): void
 // }>();
 
 function dblclick(){
-	myWindow.value.showWindow({source:props.source,content:props.content,icon:props.icon});
+	myWindow.value&&	myWindow.value.showWindow({source:props.source,content:props.content,icon:props.icon});
 	// console.log(myWindow)
 	console.log('双击'); 
 	// emit('clickme', props.source);

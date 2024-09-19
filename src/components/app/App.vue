@@ -1,17 +1,8 @@
 <script setup lang="ts">
 const props =defineProps<{
-	icon:{
-		type: string,
-		default: ''
-	},
-	text:{
-		type: string,
-		default: '未命名'
-	},
-	source:{
-		type: string,
-		default: ''
-	},
+	icon:string,
+	text:string,
+	source:string
 }>()
 
 

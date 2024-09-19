@@ -1,9 +1,6 @@
 <script setup lang="ts">
 defineProps<{
-	fontSize:{
-		type: string,
-		default: '1em'
-	}
+	fontSize:string
 }>()
 
 import { watch } from 'vue';
@@ -19,13 +16,13 @@ import IconNotepad from './icons/IconNotepad.vue';
 import NotepadContent from './app/NotepadContent.vue';
 import BrowserContent from './app/BrowserContent.vue';
 
-const iconNotepad=ref(null);
-const notepadContent =ref(null);
+const iconNotepad=ref({});
+const notepadContent =ref({});
 
-const iconMyComputer=ref(null);
-const iconDir=ref(null);
-const iconChrome=ref(null);
-const browserContent=ref(null);
+const iconMyComputer=ref({});
+const iconDir=ref({});
+const iconChrome=ref({});
+const browserContent=ref({});
 
 const nowTime = ref(dayjs());
 onMounted(() => {
