@@ -47,7 +47,6 @@ const fontSizeGlobal = ref(0);
 </script>
 <template>
   <div class="pc" oncontextmenu="return false">
-    {{  }}
     <template  v-if="!fullScreen">
         <div style="position: absolute;">
           <Desk></Desk>
@@ -55,9 +54,10 @@ const fontSizeGlobal = ref(0);
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
           <notebook v-if="system" :system-content="system"></notebook>
         </div>
-        <div style="position: relative;display: flex;align-items: flex-end; ">
+        <div style="position: relative;margin-left: 10em; display: flex;align-items: flex-end; ">
             <Monitor v-if="system" :system-content="system"></Monitor>
             <cup/>
+            <electricFan></electricFan>
         </div>        
         <div style="
           transform: rotateX(60deg);scale: 0.5;
@@ -75,6 +75,7 @@ const fontSizeGlobal = ref(0);
             <Mouse></Mouse>
           </div>
         </div>
+
     </template>
     <template v-else>
       <System fontSize="1.5rem"></System>
@@ -82,6 +83,7 @@ const fontSizeGlobal = ref(0);
     
     <!-- <Keyboard @change="keyChange" :full="false"></Keyboard> -->
     <!-- <notebook :system-content="system"></notebook> -->
+    
     
   </div>
 </template>
