@@ -1,6 +1,10 @@
 <script setup lang="ts">
       const props= defineProps<{
         msg?: string;
+        full?:{
+          type:boolean,
+          default:true
+        }
       }>()
       
       const emit = defineEmits<{
@@ -23,8 +27,8 @@
         width2?:number,
       }
 
-
-        const buttons:keyPros[][] = [
+        const buttons:keyPros[][] = ref([[]]);
+        const buttonsFull:keyPros[][] = [
     [
         {text:"Esc",keyCode:  27 },
         {text:"",width:1.2},
@@ -173,6 +177,103 @@
         {text:".",keyCode:  110 },
     ]
           ];
+        const buttonsSimple:keyPros[][] = [
+            [
+                {text:"Esc",keyCode:  27 },
+                {text:"",width:1.2},
+                {text:"F1",keyCode:  112 },
+                {text:"F2",keyCode:  113 },
+                {text:"F3",keyCode:  114 },
+                {text:"F4",keyCode:  115 },
+                {text:"",width:1.2},
+                {text:"F5",keyCode:  116 },
+                {text:"F6",keyCode:  117 },
+                {text:"F7",keyCode:  118 },
+                {text:"F8",keyCode:  119 },
+                {text:"",width:1.2},
+                {text:"F9",keyCode:  120 },
+                {text:"F10",keyCode:  121 },
+                {text:"F11",keyCode:  122 },
+                {text:"F12",keyCode:  123 },
+                {text:"○",keyCode:  200 },
+                
+            ],
+            [
+                
+            ],
+            [
+                {text:["~","`"],keyCode:  192 },
+                {text:["1", "!"],keyCode:  49 },
+                {text:["2","@"],keyCode:  50 },
+                {text:["3","#"],keyCode:  51 },
+                {text:["4","$"],keyCode:  52 },
+                {text:["5","%"],keyCode:  53 },
+                {text:["6","^"],keyCode:  54 },
+                {text:["7","&"],keyCode:  55 },
+                {text:["8","*"],keyCode:  56 },
+                {text:["9","("],keyCode:  57 },
+                {text:["0",")"],keyCode:  48 },
+                {text:["-","_"],keyCode:  189 },
+                {text:["=","+"],keyCode:  187 },
+                {text:"←Backspace",keyCode:  8 ,width: 6,fontSize: 0.8},						                
+            ],
+            [
+                {text:"Tab",keyCode:  9 ,width: 4},
+                {text:"Q",keyCode:  81 },
+                {text:"W",keyCode:  87 },
+                {text:"E",keyCode:  69 },
+                {text:"R",keyCode:  82 },
+                {text:"T",keyCode:  84 },
+                {text:"Y",keyCode:  89 },
+                {text:"U",keyCode:  85 },
+                {text:"I",keyCode:  73 },
+                {text:"O",keyCode:  79 },
+                {text:"P",keyCode:  80 },
+                {text:"[",keyCode:  219 },
+                {text:"]",keyCode:  221 },
+                {text:"Enter",keyCode:  13 ,width: 5,width2:6.2},
+            ],
+            [
+                {text:"Caps Lock",keyCode:  20 ,width: 6},
+                {text:"A",keyCode:  65 },
+                {text:"S",keyCode:  83 },
+                {text:"D",keyCode:  68 },
+                {text:"F",keyCode:  70 ,sign:true},
+                {text:"G",keyCode:  71 },
+                {text:"H",keyCode:  72 },
+                {text:"J",keyCode:  74 ,sign:true},
+                {text:"K",keyCode:  75 },
+                {text:"L",keyCode:  76 },
+                {text:[":",";"],keyCode:  186 },							
+                {text:['"',"'"],keyCode:  222 },
+                {text:["|","\\"],keyCode:  220 },
+
+            ],
+            [
+                {text:"⇧ Shift",keyCode:  16 ,width: 8},
+                {text:"Z",keyCode:  90 },
+                {text:"X",keyCode:  88 },
+                {text:"C",keyCode:  67 },
+                {text:"V",keyCode:  86 },
+                {text:"B",keyCode:  66 },
+                {text:"N",keyCode:  78 },
+                {text:"M",keyCode:  77 },					
+                {text:["<",","],keyCode:  188 },
+                {text:[">","."],keyCode:  190 },
+                {text:["?","/"],keyCode:  191 },
+                {text:"⇧ Shift",keyCode:  16 ,width: 7.5},                
+            ],
+            [
+                {text:"Ctrl",keyCode:  17 ,width:4},
+                {text:"Win",keyCode:  91 ,width:4},
+                {text:"Alt",keyCode:  18 ,width:4},
+                {text:"Space",keyCode:  32 ,width: 20},
+                {text:"Alt",keyCode:  18 ,width:3},
+                {text:"Win",keyCode:  91 ,width:3},
+                {text:"↑",keyCode:  38 ,width:4},
+                {text:"Ctrl",keyCode:  17 ,width:4.3},                
+            ]
+          ];
 
         const checkedKeys = ref<number[]>([]);
 
@@ -217,6 +318,12 @@
 				function mounted() {
           window.addEventListener('keydown', handleKeyDown);
           window.addEventListener('keyup', handleKeyUp);
+          if(props.full){
+            buttons.value=buttonsFull;
+          }
+          else{
+            buttons.value=buttonsSimple;
+          }
         }
         onMounted(mounted);
         watchEffect(() => { 
@@ -225,7 +332,7 @@
 </script>
 
 <template>
-  <div class="keyboard">
+  <div class="keyboard" :style="`width: ${(props.full?77:52)+'em'};`">
 		<template v-for="(row,i) in buttons" :key="i" >
 			<div v-if="row.length" class="row">	
 				<template  v-for="(key,j) in row" :key="j" >

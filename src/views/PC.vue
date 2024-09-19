@@ -10,6 +10,9 @@ import SystemDeskopItem from '@/components/SystemDeskopItem.vue';
 import IconChrome from '@/components/icons/IconChrome.vue';
 import IconNotepad from '@/components/icons/IconNotepad.vue';
 import browserContent from '@/components/app/BrowserContent.vue';
+import notebook from '@/components/Notebook.vue';
+import cup from '@/components/Cup.vue';
+import electricFan from '@/components/ElectricFan.vue';
 const system = ref(null);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -47,16 +50,21 @@ onMounted(() => {
         <div style="position: absolute;">
           <Desk></Desk>
         </div>
-        <div style="position: relative; ">
-            <Monitor :system-content="system"></Monitor>
+        <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
+          <notebook :system-content="system"></notebook>
         </div>
+        <div style="position: relative;display: flex;align-items: flex-end; ">
+            <Monitor :system-content="system"></Monitor>
+            <cup/>
+        </div>        
         <div style="
           transform: rotateX(60deg);scale: 0.5;
           display: flex;
           margin-left: 15em;
           margin-top: -8em;
         ">
-          <Keyboard @change="keyChange"></Keyboard>
+          <Keyboard @change="keyChange" :full="true"></Keyboard>
+          
           <div style="width: 30em;
                       height: 20em;
                       background-color: #3d3c3c;
@@ -69,8 +77,9 @@ onMounted(() => {
     <template v-else>
       <System fontSize="1.5rem"></System>
     </template>
-    <!--  -->
-    <!-- <browserContent/> -->
+    
+    <!-- <Keyboard @change="keyChange" :full="false"></Keyboard> -->
+    <!-- <notebook :system-content="system"></notebook> -->
     
   </div>
 </template>
