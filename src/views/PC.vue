@@ -13,6 +13,8 @@ import browserContent from '@/components/app/BrowserContent.vue';
 import notebook from '@/components/Notebook.vue';
 import cup from '@/components/Cup.vue';
 import electricFan from '@/components/ElectricFan.vue';
+import popMenu from '@/components/PopMenu.vue';
+import phone from '@/components/Phone.vue';
 import type { sys } from 'typescript';
 const system = ref({} as object);
 const fullScreen = ref(false);
@@ -52,7 +54,10 @@ const fontSizeGlobal = ref(0);
           <Desk></Desk>
         </div>
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
-          <notebook v-if="system" :system-content="system"></notebook>
+          <notebook v-if="system" :system-content="system"></notebook>                      
+        </div>
+        <div style="position: absolute;left: 15em;top:25em; scale: 0.3;transform: rotateZ(-20deg);">
+          <phone/>
         </div>
         <div style="position: relative;margin-left: 10em; display: flex;align-items: flex-end; ">
             <Monitor v-if="system" :system-content="system"></Monitor>
@@ -74,8 +79,7 @@ const fontSizeGlobal = ref(0);
         ">
             <Mouse></Mouse>
           </div>
-        </div>
-
+        </div>     
     </template>
     <template v-else>
       <System fontSize="1.5rem"></System>

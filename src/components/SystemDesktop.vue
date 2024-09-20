@@ -15,6 +15,7 @@ import IconNotepad from './icons/IconNotepad.vue';
 
 import NotepadContent from './app/NotepadContent.vue';
 import BrowserContent from './app/BrowserContent.vue';
+import popMenu from './PopMenu.vue';
 
 const iconNotepad=ref({});
 const notepadContent =ref({});
@@ -42,9 +43,10 @@ function click(source: string){
 
 <template>
   		<div class="system-desktop" :style="{fontSize: fontSize}">			
-			<!-- <window :icon="IconChrome" title="Chrome" :width="600" :height="300" :x="100" :y="100"/> -->
+			<!-- <window :icon="IconChrome" title="Chrome" :width="600" :height="300" :x="100" :y="100"/> -->			
 			<div class="desktop">
-				<div class="content">
+				<popMenu/>
+				<div class="content">					
 					<div class="itemlist">
 						<!-- <SystemDeskopItem :icon="h(IconMyComputer, {fontSize: '0.5em'})" iconSrc="" title="此电脑" source="http://www.baidu.com"/>						
 						<SystemDeskopItem iconSrc="https://vscode.dev/static/stable/favicon.ico" title="vs code" source="https://vscode.dev/?vscode-lang=zh-cn" />
@@ -56,7 +58,6 @@ function click(source: string){
 						<SystemDeskopItem :icon="iconChrome" iconSrc="" title="chrome" :content="browserContent"/>
 						<SystemDeskopItem :icon="iconNotepad" iconSrc="" title="记事本" :content="notepadContent"/>
 					</div>
-
 				</div>
 				<div class="taskbar">
 					<div class="startbutton">
