@@ -47,13 +47,14 @@ setInterval(() => {
 	height: 20em;
 	background-color: #000;
 	border-radius: 1.5em;
+	padding:0.5em;
 }
 .screen {
 	width: 9em;
 	height: 19em;
 	background-color: #019c9c;
 	border-radius: 1em;
-	margin: 0.5em;
+	/* margin: 0.5em; */
 }
 .head {
 	width: 9em;

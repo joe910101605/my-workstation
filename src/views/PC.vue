@@ -16,6 +16,8 @@ import electricFan from '@/components/ElectricFan.vue';
 import popMenu from '@/components/PopMenu.vue';
 import phone from '@/components/Phone.vue';
 import type { sys } from 'typescript';
+import PhoneTable from '@/components/PhoneTable.vue';
+import MonitorTable from '@/components/MonitorTable.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -56,8 +58,15 @@ const fontSizeGlobal = ref(0);
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
           <notebook v-if="system" :system-content="system"></notebook>                      
         </div>
-        <div style="position: absolute;left: 15em;top:25em; scale: 0.3;transform: rotateZ(-20deg);">
-          <phone/>
+        <div style="position: absolute;left: 9%;top:58%; ">
+          <div style="position: absolute; scale: 0.56;">
+            <PhoneTable/>
+          </div>
+          <div style="position: absolute;margin-top: -4.65em;margin-left: 1em; scale: 0.4;
+          transform:rotate3d(1, 0, 0, 40deg) rotate3d(0, 1, 0, 5deg)  rotate3d(0, 0, 1, -18deg)
+          ">
+            <phone/>
+          </div>
         </div>
         <div style="position: relative;margin-left: 10em; display: flex;align-items: flex-end; ">
             <Monitor v-if="system" :system-content="system"></Monitor>
@@ -80,6 +89,7 @@ const fontSizeGlobal = ref(0);
             <Mouse></Mouse>
           </div>
         </div>     
+        <!-- <monitorTable/> -->
     </template>
     <template v-else>
       <System fontSize="1.5rem"></System>
