@@ -45,6 +45,7 @@ defineProps<{
 		position: absolute;
 		top: 6em;
 		right: 4em;
-		border: 0.1em solid black;
+		color:rgba(70, 69, 69, 0.732);
+		border: 0.1em solid rgba(70, 69, 69, 0.432);
 	}
 </style>
