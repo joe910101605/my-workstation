@@ -38,13 +38,13 @@ defineProps<{
 	.monitor-table .up{
 		width:40em;
 		height: 30em;
-		background-color: rgb(193, 112, 0);
+		background-color: rgb(94 55 2);
 		transform: rotate3d(1,0,0,68deg) translate3d(0,-3em,0);
 		box-shadow: 0 0 4em #000;
 	}
 	.monitor-table .center{
 		position: absolute;
-		background-color:  rgb(101, 60, 2);
+		background-color:  rgb(59 35 1);
 		width: 40em;
 		height: 30em;
 		transform: rotate3d(1,0,0,70deg) translate3d(0,-4em,0) translate3d(0,0,-4em);
