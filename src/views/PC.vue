@@ -52,7 +52,7 @@ const fontSizeGlobal = ref(0);
 <template>
   <div class="pc" oncontextmenu="return false">
     <template  v-if="!fullScreen">
-        <div style="position: absolute;">
+        <!-- <div style="position: absolute;">
           <Desk></Desk>
         </div>
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
@@ -88,8 +88,8 @@ const fontSizeGlobal = ref(0);
         ">
             <Mouse></Mouse>
           </div>
-        </div>     
-        <!-- <monitorTable/> -->
+        </div>      -->
+        <monitorTable/>
     </template>
     <template v-else>
       <System fontSize="1.5rem"></System>
