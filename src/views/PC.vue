@@ -18,6 +18,7 @@ import phone from '@/components/Phone.vue';
 import type { sys } from 'typescript';
 import PhoneTable from '@/components/PhoneTable.vue';
 import MonitorTable from '@/components/MonitorTable.vue';
+import Spliter from '@/components/Spliter.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -52,6 +53,9 @@ const fontSizeGlobal = ref(0);
 <template>
   <div class="pc" oncontextmenu="return false">
     <template  v-if="!fullScreen">
+        <div style="position: absolute;margin-top: -18.5em">
+          <Spliter/>
+        </div>
         <div style="position: absolute;">
           <Desk></Desk>
         </div>
