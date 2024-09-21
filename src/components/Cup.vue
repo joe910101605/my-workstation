@@ -8,11 +8,18 @@ defineProps<{
   		<div class="cup">
 			<!-- <div class="cup-cover"></div> -->
 			<div class="cup-body">
-				<div class="mouth"></div>
+				<div class="mouth">
+					<div class="coffee"></div>
+				</div>
 				<div class="body"></div>
 				<div class="bottom"></div>
 			</div>
 			<div class="cup-handle"></div>
+			<div class="vapor">  
+				<span></span>  
+				<span></span>  
+				<span></span>  
+			</div>  
 		</div>
 </template>
 
@@ -45,7 +52,16 @@ defineProps<{
 		box-shadow: inset 0 0 1em rgba(0, 0, 0, 0.2);
 		transform: rotate3d(1, 0, 0, 70deg);		
 		margin-left: 0.1em;
-		border :0.2em solid rgb(120 120 120)
+		border :0.2em solid rgb(120 120 120);
+		overflow: hidden;
+	}
+	.cup .cup-body .mouth .coffee {
+		width: 3.8em;
+		height: 3.8em;
+		border-radius: 50%;
+		background-color: rgb(88, 41, 41);
+		/* margin-left: 0.3em; */
+		margin-top: 2em;
 	}
 	.cup .cup-body .body {
 		width:4em;
@@ -65,7 +81,7 @@ defineProps<{
 		transform: rotate3d(1, 0, 0, 70deg);	
 		margin-top: -1.7em;	
 		margin-left: 0.5em;
-		box-shadow: 0 0.5em 10px rgba(0, 0, 0, 0.6);
+		box-shadow: 0 0.5em 10px rgba(0, 0, 0, 0.);
 	}
 
 		
@@ -94,4 +110,41 @@ defineProps<{
 		background-color: #fff;
 		box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 	}
+
+
+
+		.vapor {  
+			position: absolute;  
+			bottom: 0; /* 热气从咖啡杯底部升起 */  
+			width: 3cqmax;  
+			display: flex;  
+			justify-content: space-around; /* 热气均匀分布 */  
+			margin-bottom: 7em;
+			margin-left: -2em;
+		}  
+		
+		.vapor span {  
+			width: 0.5em; /* 热气的宽度 */  
+			height: 0.3em; /* 热气的初始高度 */  
+			border-radius: 0.2em;
+			background-color: rgba(229, 228, 228, 0.852); /* 热气的颜色 */  
+			opacity: 0.5; /* 透明度，使热气看起来更自然 */  
+			animation: rise 3s linear infinite; /* 应用动画 */  
+		}  
+		
+		@keyframes rise {  
+			from {  
+				transform: translateY(0);  
+				opacity: 1;  
+			}  
+			to {  
+				transform: translateY(-5em); /* 热气上升的高度 */  
+				opacity: 0;  
+			}  
+		}  
+		
+		/* 为每缕热气设置不同的延迟，使效果更自然 */  
+		.vapor span:nth-child(1) { animation-delay: 0s; }  
+		.vapor span:nth-child(2) { animation-delay: 0.8s; }  
+		.vapor span:nth-child(3) { animation-delay: 0.4s; }  
 </style>
