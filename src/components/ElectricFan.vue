@@ -1,6 +1,38 @@
 <script setup lang="ts">
+
+import { computed, ref } from 'vue';
 defineProps<{
 }>()
+const speed=ref(0);
+function handlePower(){
+	if(speed.value==0){
+		speed.value=1;
+	}else{
+		speed.value=0;
+	}
+}
+function handleSpeedUp(){
+	if(speed.value<5){
+		speed.value++;
+	}
+	
+}
+function handleSpeedDown(){
+	if(speed.value>0){
+		speed.value--;
+	}
+}
+const speedMap={
+	0:"-1s",
+	1:"2s",
+	2:"1s",
+	3:"0.8s",
+	4:"0.3s",
+	5:"0.2s"
+}
+const speedSeconds = computed(()=>{
+	return speedMap[speed.value];
+})
 
 </script>
 
@@ -9,7 +41,7 @@ defineProps<{
 			<!-- <div class="cup-cover"></div> -->
 			<div class="head">
 				
-				<div class="leafs">
+				<div class="leafs" :style="`--speed:${speedSeconds}`">
 					<div class="leaf"></div>
 					<div class="leaf"></div>
 					<div class="leaf"></div>
@@ -28,7 +60,14 @@ defineProps<{
 
 			</div>
 			<div class="base">
-
+				<div class="lcd">
+					{{ speed?speed:"OFF" }}
+				</div>
+				<div class="btns">
+					<div class="btn" @click="handlePower">O</div>				
+					<div class="btn" @click="handleSpeedUp">+</div>
+					<div class="btn" @click="handleSpeedDown">-</div>
+				</div>
 			</div>
 		</div>
 </template>
@@ -97,6 +136,7 @@ defineProps<{
 
 
 	.fan .head .leafs {
+		--speed:-1s;
 		width: 100%;
 		height: 100%;
 		/* position: absolute; */
@@ -105,7 +145,7 @@ defineProps<{
 		justify-content: center;
 		align-items: start; */
 		/* animation: rotate 5s linear infinite; */
-		animation: rotate 0.5s linear infinite;
+		animation: rotate var(--speed) linear infinite;
 	}
 
 	@keyframes rotate {
@@ -168,13 +208,44 @@ defineProps<{
 	}
 
 	.fan .base {
-		width: 6em;
-		height: 6em;
+		width: 7em;
+		height: 7em;
 		background-color: #615f5f;
 		border-radius: 50%;
-		margin-top: -3em;
+		margin-top: -2.6em;
 		transform: rotateX(65deg);
 		z-index: 1;
-		box-shadow: 0 0.6em 0.8em #888;
+		box-shadow: 0 1.5em 0.8em #000;
+	}
+	.fan .base .lcd {
+		width: 2em;
+		height: 1em;
+		background-color: #ccc;
+		margin: 2em auto 0 auto;
+		border-radius: 0.2em;
+		color: red;
+		font-size: 1em;
+		text-align: center;
+		line-height: 1em
+	}
+	.fan .base .btns {
+		width: 100%;
+		height: 2em;
+		display: flex;
+		justify-content: space-evenly;
+		align-items: center;
+	}
+	.fan .base .btns .btn {
+		width: 1em;
+		height: 1em;
+		border-radius: 50%;
+		background-color: #fff;
+		font-size: 1em;
+		margin-top: 1em;;
+		text-align: center;
+		line-height: 1em;
+		box-shadow: inset 0 0.1em 0.2em #333, 
+		0 0.4em 0.2em 0.1em #333;
+		cursor: pointer;
 	}
 </style>

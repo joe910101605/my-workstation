@@ -65,6 +65,7 @@ defineProps<{
 		transform: rotate3d(1, 0, 0, 70deg);	
 		margin-top: -1.7em;	
 		margin-left: 0.5em;
+		box-shadow: 0 0.5em 10px rgba(0, 0, 0, 0.6);
 	}
 
 		
