@@ -52,13 +52,13 @@ const fontSizeGlobal = ref(0);
 <template>
   <div class="pc" oncontextmenu="return false">
     <template  v-if="!fullScreen">
-        <!-- <div style="position: absolute;">
+        <div style="position: absolute;">
           <Desk></Desk>
         </div>
         <div style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
           <notebook v-if="system" :system-content="system"></notebook>                      
         </div>
-        <div style="position: absolute;left: 9%;top:58%; ">
+        <div style="position: absolute;left: 12em;margin-top: 5em; ">
           <div style="position: absolute; scale: 0.56;">
             <PhoneTable/>
           </div>
@@ -68,8 +68,13 @@ const fontSizeGlobal = ref(0);
             <phone/>
           </div>
         </div>
-        <div style="position: relative;margin-left: 10em; display: flex;align-items: flex-end; ">
-            <Monitor v-if="system" :system-content="system"></Monitor>
+        <div style="position: relative;margin-left: 14em; display: flex;align-items: flex-end; ">
+            <div style="display:flex;flex-direction: column;align-items:center;justify-content: center;">
+              <div style="position:absolute;top:25em;scale: 0.8;"><monitorTable/></div>
+              <div style="margin-bottom:6em">
+                <Monitor v-if="system" :system-content="system"></Monitor>
+              </div>
+            </div>
             <cup/>
             <electricFan></electricFan>
         </div>        
@@ -88,8 +93,8 @@ const fontSizeGlobal = ref(0);
         ">
             <Mouse></Mouse>
           </div>
-        </div>      -->
-        <monitorTable/>
+        </div>     
+        
     </template>
     <template v-else>
       <System fontSize="1.5rem"></System>

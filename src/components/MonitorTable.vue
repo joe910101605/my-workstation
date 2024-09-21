@@ -22,41 +22,40 @@ defineProps<{
 <style scoped>
 	.monitor-table{
 		width: 40em;
-		height: 40em;
+		height: 27em;
+		margin-top: -20em;
 		perspective: 100em;
 	}
 	.monitor-table .up{
 		width:40em;
 		height: 30em;
-		background-color: red;
-		transform: rotate3d(1,0,0,70deg);
+		background-color: rgb(193, 112, 0);
+		transform: rotate3d(1,0,0,68deg) translate3d(0,-3em,0);
 	}
 	.monitor-table .center{
 		position: absolute;
-		background-color: blue;
+		background-color:  rgb(101, 60, 2);
 		width: 40em;
 		height: 30em;
-		transform: rotate3d(1,0,0,70deg);
-		margin-top: 2em;
+		transform: rotate3d(1,0,0,70deg) translate3d(0,-4em,0) translate3d(0,0,-4em);
+		box-shadow: 0 0 4em rgb(101, 60, 2);
 	}
 	.monitor-table .left{
 		position: absolute;
 		width:30em;
-		height: 15em;
-		top:15em;
-		margin-left:-15em;
-		background-color: green;
-		transform: rotate3d(0,1,0,90deg) ;
-		
+		height: 7em;
+		top:14em;
+		background-color:  rgb(60, 35, 0);
+		transform: rotate3d(0,1,0,90deg) rotate3d(0,0,1,-20deg) translate3d(0,0,-14em) ;
+		box-shadow: 0 0 em rgb(60, 35, 0);
 	}
 	.monitor-table .right{
 		position: absolute;
 		width:30em;
-		height: 15em;
-		right: 0;
-		background-color: green;
-		transform: rotate3d(0,1,0,90deg);
-		background-color: yellow;
+		height: 7em;
+		top:14em;
+		background-color: rgb(60, 35, 0);
+		transform: rotate3d(0,1,0,90deg) rotate3d(0,0,1,-20deg)   translate3d(0,0,24em);
 	}
 	
 	
