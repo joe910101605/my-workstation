@@ -69,7 +69,7 @@ const fontSizeGlobal = ref(0);
           <div style="position: absolute;margin-top: -4.65em;margin-left: 1em; scale: 0.4;
           transform:rotate3d(1, 0, 0, 40deg) rotate3d(0, 1, 0, 5deg)  rotate3d(0, 0, 1, -18deg)
           ">
-            <phone/>
+            <phone :isPower="false" bgColor="#333"/>
           </div>
         </div>
         <div style="position: relative;margin-left: 14em; display: flex;align-items: flex-end; ">

@@ -5,18 +5,30 @@ import 'dayjs/locale/zh-cn';
 
 dayjs.locale('zh-cn');
 
-defineProps<{
+const props =defineProps<{
+	isPower:boolean;
+	bgColor:string;
 }>()
-
+const powered= ref(props.isPower);
+const bgColor=ref(props.bgColor);
 const nowTime = ref(dayjs());
 setInterval(() => {
 	nowTime.value = dayjs();
-},6*1000)
+},6*1000);
+
+function power(){
+	powered.value=!powered.value;
+	if(!props.isPower&&powered.value){
+		setTimeout(() => {
+			powered.value=false;
+		}, 3000);
+	}
+}
 </script>
 
 <template>
-  		<div class="phone">
-			<div class="screen">
+  		<div class="phone" @click="power">
+			<div v-if="powered" class="screen" :style="`background-color:${bgColor}`">
 				<div class="head">
 					<div class="operator">中国电信</div>
 					<div class="camara"></div>
@@ -52,7 +64,7 @@ setInterval(() => {
 .screen {
 	width: 9em;
 	height: 19em;
-	background-color: #019c9c;
+	/* background-color: #019c9c; */
 	border-radius: 1em;
 	/* margin: 0.5em; */
 }

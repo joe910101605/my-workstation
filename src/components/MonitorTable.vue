@@ -22,7 +22,7 @@ defineProps<{
 					margin-top: 11.4em;
 					margin-left: 6em;
 					z-index:1000;
-			"><Phone/></div>
+			"><Phone :isPower="true" bgColor="#098"/></div>
 			<div class="center"></div>
 			<div class="up"></div>
 		</div>
