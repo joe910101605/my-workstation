@@ -22,14 +22,14 @@ function handleSpeedDown(){
 		speed.value--;
 	}
 }
-const speedMap={
-	0:"-1s",
-	1:"2s",
-	2:"1s",
-	3:"0.8s",
-	4:"0.3s",
-	5:"0.2s"
-}
+const speedMap=[
+	"-1s",
+	"2s",
+	"1s",
+	"0.8s",
+	"0.3s",
+	"0.2s"
+]
 const speedSeconds = computed(()=>{
 	return speedMap[speed.value];
 })

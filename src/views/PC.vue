@@ -147,9 +147,8 @@ const fontSizeGlobal = ref(0);
     <template v-else>
       <System fontSize="1.5rem"></System>
     </template>
+
     
-    <!-- <Keyboard @change="keyChange" :full="false"></Keyboard> -->
-    <!-- <notebook :system-content="system"></notebook> -->
     
     
   </div>
