@@ -19,6 +19,7 @@ import type { sys } from 'typescript';
 import PhoneTable from '@/components/PhoneTable.vue';
 import MonitorTable from '@/components/MonitorTable.vue';
 import Spliter from '@/components/Spliter.vue';
+import Bookshelf from '@/components/Bookshelf.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -82,24 +83,29 @@ const fontSizeGlobal = ref(0);
 </script>
 <template>
   <div class="pc" oncontextmenu="return false">
-    <div class="selector">
-      <div :class="`selector-item ${switches.monitor ? 'active' : ''}`" @click="handleSwitches('monitor')"><span></span>显示器</div>
-      <div :class="`selector-item ${switches.monitorTable ? 'active' : ''}`" @click="handleSwitches('monitorTable')"><span></span>显示器支架</div>
-      <div :class="`selector-item ${switches.phone ? 'active' : ''}`" @click="handleSwitches('phone')"><span></span>手机</div>
-      <div :class="`selector-item ${switches.phoneTable ? 'active' : ''}`" @click="handleSwitches('phoneTable')"><span></span>手机支架</div>
-      <div :class="`selector-item ${switches.notebook ? 'active' : ''}`" @click="handleSwitches('notebook')"><span></span>笔记本</div>
-      <div :class="`selector-item ${switches.keyboard ? 'active' : ''}`" @click="handleSwitches('keyboard')"><span></span>键盘</div>
-      <div :class="`selector-item ${switches.cup ? 'active' : ''}`" @click="handleSwitches('cup')"><span></span>杯子</div>
-      <div :class="`selector-item ${switches.fan ? 'active' : ''}`" @click="handleSwitches('fan')"><span></span>风扇</div>
-      <div :class="`selector-item ${switches.spliter ? 'active' : ''}`" @click="handleSwitches('spliter')"><span></span>隔断</div>
-      <div :class="`selector-item ${switches.desk ? 'active' : ''}`" @click="handleSwitches('desk')"><span></span>桌子</div>
-    </div>
+   
     <template  v-if="!fullScreen">
+        <div class="selector">
+          <div :class="`selector-item ${switches.monitor ? 'active' : ''}`" @click="handleSwitches('monitor')"><span></span>显示器</div>
+          <div :class="`selector-item ${switches.monitorTable ? 'active' : ''}`" @click="handleSwitches('monitorTable')"><span></span>显示器支架</div>
+          <div :class="`selector-item ${switches.phone ? 'active' : ''}`" @click="handleSwitches('phone')"><span></span>手机</div>
+          <div :class="`selector-item ${switches.phoneTable ? 'active' : ''}`" @click="handleSwitches('phoneTable')"><span></span>手机支架</div>
+          <div :class="`selector-item ${switches.notebook ? 'active' : ''}`" @click="handleSwitches('notebook')"><span></span>笔记本</div>
+          <div :class="`selector-item ${switches.keyboard ? 'active' : ''}`" @click="handleSwitches('keyboard')"><span></span>键盘</div>
+          <div :class="`selector-item ${switches.cup ? 'active' : ''}`" @click="handleSwitches('cup')"><span></span>杯子</div>
+          <div :class="`selector-item ${switches.fan ? 'active' : ''}`" @click="handleSwitches('fan')"><span></span>风扇</div>
+          <div :class="`selector-item ${switches.spliter ? 'active' : ''}`" @click="handleSwitches('spliter')"><span></span>隔断</div>
+          <div :class="`selector-item ${switches.desk ? 'active' : ''}`" @click="handleSwitches('desk')"><span></span>桌子</div>
+        </div>
         <div style="position: absolute;margin-top: -18.5em">
           <Spliter v-if="switches.spliter"/>
         </div>
         <div style="position: absolute;">
           <Desk  v-if="switches.desk"></Desk>
+        </div>
+        
+        <div style="position: absolute;scale: 0.4;margin-left: -56em;margin-top:-5em;">;">
+          <Bookshelf></Bookshelf>
         </div>
         <div v-if="switches.notebook" style="position: absolute;left: 4em;scale: 0.5;transform: rotateZ(-10deg);">
           <notebook v-if="system" :system-content="system"></notebook>                      
@@ -147,7 +153,7 @@ const fontSizeGlobal = ref(0);
     <template v-else>
       <System fontSize="1.5rem"></System>
     </template>
-
+    
     
     
     
