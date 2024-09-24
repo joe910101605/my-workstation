@@ -20,6 +20,7 @@ import PhoneTable from '@/components/PhoneTable.vue';
 import MonitorTable from '@/components/MonitorTable.vue';
 import Spliter from '@/components/Spliter.vue';
 import Bookshelf from '@/components/Bookshelf.vue';
+import Book from '@/components/Book.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -181,8 +182,8 @@ const fontSizeGlobal = ref(0);
     <template v-else>
       <System fontSize="1.5rem"></System>
     </template>
-    
-    
+    <!-- <Bookshelf></Bookshelf> -->
+    <!-- <Book></Book> -->
     
     
   </div>
