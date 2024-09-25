@@ -59,7 +59,6 @@ const fontSizeGlobal = ref(0);
    
         <!-- <Spliter /> -->
         <!-- <Desk  ></Desk> -->
-        <!-- <Bookshelf></Bookshelf> -->
         <!-- <notebook :system-content="system"></notebook>                       -->
         <!-- <PhoneTable/> -->
         <!-- <phone :isPower="false" bgColor="#333"/> -->
@@ -70,7 +69,9 @@ const fontSizeGlobal = ref(0);
         <!-- <Keyboard   @change="keyChange" :full="false"></Keyboard> -->
         <!-- <Mouse></Mouse> -->
         <!-- <System fontSize="1rem"></System> -->
-        <Book></Book>
+        
+        <Bookshelf></Bookshelf>
+        
         <!-- <Box/> -->
     
   </div>

@@ -27,9 +27,9 @@ defineProps<{
 
 <style scoped>
 .book {
-  --width:1.5em;
-  --height:8em;
-  --deep:5em;
+  --width:3em;
+  --height:20em;
+  --deep:13em;
   --colorFront:rgb(116, 70, 2);
   --colorBack:rgb(249, 250, 249);
   --colorLeft:rgb(197, 121, 71);
@@ -41,6 +41,8 @@ defineProps<{
   perspective:110em;
   transform: rotate3d(1, 1, 0, -30deg);
   /* animation: rotate 3s linear infinite; */
+    position: absolute;
+    top:0;
     
   }
   @keyframes rotate {
@@ -79,7 +81,7 @@ defineProps<{
   
 }
 .book .front .text {  
-  font-size: 0.8em;
+  font-size: calc(var(--width)*0.4);
   writing-mode: vertical-rl;
   padding: 2em 0.2em;
   color: white;
@@ -113,7 +115,7 @@ defineProps<{
   /*  */
 }
 .book .right div {  
-  font-size: 0.5em;
+  font-size: calc(var(--width)*0.4);
   padding: 2em 2em;
   color: white;
 }

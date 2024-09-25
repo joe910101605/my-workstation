@@ -2,7 +2,7 @@
 import dayjs from 'dayjs';
 import { ref } from 'vue';
 import 'dayjs/locale/zh-cn';
-import Phone from './Phone.vue';
+import Book from './Book.vue';
 
 
 defineProps<{
@@ -16,8 +16,13 @@ defineProps<{
 				<div class="back"></div>
 				<div class="bottom"></div>			
 				<div class="left"></div>
-				<Book></Book>
+				<div style="margin-left: 7em;">
+					<Book></Book>
+				</div>
 				<div class="spliter1"></div>
+				<div style="margin-left: 17em;">
+					<Book></Book>
+				</div>
 				<div class="spliter2"></div>
 				<div class="spliter3"></div>
 				<div class="right"></div>
