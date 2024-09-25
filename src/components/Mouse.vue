@@ -43,13 +43,15 @@ watch(checkedButtons, (newValue, oldValue) => {
 			--positionY:20%;
 			margin-left: var(--positionX);
             margin-top: var(--positionY);
+			transform-style: preserve-3d;
 		}
 		.mouse .body{
 			width: 6em;
 			height: 8em;
 			background-color: #464545;
 			border-radius: 2.5em 2.5em 3.5em 3.5em;
-			box-shadow: -1em 1em 0.5em #000;
+			box-shadow: -0.3em 0.3em 0.5em #000,
+			inset 0.1em 0.1em 2em #000;
 		}
 		.mouse .body .buttons{
 			display: flex;
@@ -60,6 +62,7 @@ watch(checkedButtons, (newValue, oldValue) => {
 			background-color: #646464;
 			border-radius: 2em 0.1em 0.1em 0.1em;
 			border: 0.1em solid  #fff;
+			box-shadow: inset 0.1em 0.1em 0.8em #000;
 /* 			
 			left: 0.5em;
 			top: 0.5em; */
@@ -70,6 +73,7 @@ watch(checkedButtons, (newValue, oldValue) => {
 			background-color: #646464;
 			margin:0.1em;
 			border: 0.1em solid  #fff;
+			box-shadow: inset 0.1em 0.1em 0.3em #000, inset -0.1em -0.1em 0.3em #fff;
 		}
 		.mouse .body .right{
 			width: 2.2em;
@@ -77,6 +81,7 @@ watch(checkedButtons, (newValue, oldValue) => {
 			background-color: #646464;
 			border: 0.1em solid  #fff;
 			border-radius: 0.1em 2em 0.1em 0.1em;
+			box-shadow: inset 0.1em 0.1em 0.8em #000;
 		}
 		.mouse .active{
 			background-color: #fff !important;

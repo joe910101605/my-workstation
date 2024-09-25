@@ -12,6 +12,11 @@ const router = createRouter({
       path: '/pc',
       name: 'pc',
       component: () => import('../views/PC.vue')
+    },
+    {
+      path: '/test',
+      name: 'test',
+      component: () => import('../views/Test.vue')
     }
   ]
 })

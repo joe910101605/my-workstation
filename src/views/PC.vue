@@ -162,7 +162,7 @@ const fontSizeGlobal = ref(0);
             <electricFan  v-if="switches.fan.value" ></electricFan>
         </div>        
         <div v-if="switches.keyboard.value"  style="
-          transform: rotateX(60deg);scale: 0.5;
+          transform: rotateX(65deg);scale: 0.5;
           display: flex;
           margin-left: 15em;
           margin-top: -8em;
@@ -172,7 +172,9 @@ const fontSizeGlobal = ref(0);
           <div  style="width: 30em;
                       height: 20em;
                       background-color: #3d3c3c;
-                      border-radius: 1.5em;margin-left: 4em;
+                      border-radius: 1.5em;
+                      margin-left: 4em;
+                      /* transform: rotateX('angle'); */
         ">
             <Mouse></Mouse>
           </div>
@@ -203,7 +205,7 @@ const fontSizeGlobal = ref(0);
     /* background: black; */
 		perspective:110em;
     position: relative;
-    font-size: 1rem;
+    font-size: 1rem;    
   }
 /* } */
 .pc .selector {

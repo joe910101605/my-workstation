@@ -13,60 +13,109 @@ defineProps<{
 <template>
   		<div class="book">		
 			<div class="up"></div>			
-			<div class="front">
+			<div class="bottom"></div>
+      <div class="front">
         <div class="text">java编程思想</div>
       </div>
-			<div class="right"></div>
+      <div class="back"></div>
+			<div class="left"></div>
+			<div class="right">
+        <div>java编程思想</div>
+      </div>
 		</div>
 </template>
 
 <style scoped>
 .book {
-  /* position: relative;
-  width: 200px;
-  height: 300px; */
-   /* transform-style: preserve-3d; */
-  /*transform: rotateX(20deg) rotateY(30deg);
-  transition: transform 0.5s;
-  margin: 0 auto;
-  margin-top: 100px; */
-		perspective:110em;
-}
+  --width:1.5em;
+  --height:8em;
+  --deep:5em;
+  --colorFront:rgb(116, 70, 2);
+  --colorBack:rgb(249, 250, 249);
+  --colorLeft:rgb(197, 121, 71);
+  --colorRight:rgb(197, 121, 71);
+  --colorUp:rgb(249, 250, 249) ;
+  --colorBottom:rgb(249, 250, 249);
+  
+  transform-style: preserve-3d;
+  perspective:110em;
+  transform: rotate3d(1, 1, 0, -30deg);
+  /* animation: rotate 3s linear infinite; */
+    
+  }
+  @keyframes rotate {
+      0% {        
+          transform: rotate3d(1, 1, 1, 0deg);
+      }
+      100% {        
+          transform: rotate3d(1, 1, 1, 360deg);
+      }
+  }
 .book .up {
-  width: 1.5em;
-  height: 8em;
-  background-color: rgb(233, 232, 232);
+  width: var(--width);
+  height: var(--deep);
+  background-color: var(--colorUp);
   position:absolute;
-  top: 0;
-  left: 0;
-  transform: rotate3d(1, 0, 0, 80deg)rotate3d(0,0, 1, 12deg);
-  margin-top: -4.6em;
+  transform: rotate3d(1, 0, 0, 90deg) translate3d(0,0,calc(var(--height) * -1));  
+  transform-origin: 0 0;
+  box-shadow: inset 0 0 0.1em 0.1em #00000050;
+  border-radius: 2em;
+}
+.book .bottom {
+  width: var(--width);
+  height: var(--deep);
+  background-color: var(--colorBottom);
+  position:absolute;
+  transform: rotate3d(1, 0, 0, 90deg);  
+  transform-origin: 0 0;
+  box-shadow: inset 0 0 0.1em 0.1em #00000050;
 }
 .book .front {  
-  width: 1.9em;
-  height: 8em;
+  width: var(--width);
+  height: var(--height);
   position:absolute;
-  top: 0;
-  left: 0;
-  background-color: rgb(216, 216, 216);
-  margin-left: -0.8em;
+  background-color: var(--colorFront);
+  transform: translate3d(0 , 0 ,calc(var(--deep)*1));    
+  
 }
 .book .front .text {  
   font-size: 0.8em;
   writing-mode: vertical-rl;
   padding: 2em 0.2em;
+  color: white;
+}
+
+.book .back {  
+  width: var(--width);
+  height: var(--height);
+  position:absolute;
+  background-color: var(--colorBack);
+  box-shadow: inset 0 0 0.1em 0.1em #00000050;
+}
+
+.book .left {    
+  width: var(--deep);
+  height: var(--height);
+  position:absolute;  
+  background-color: var(--colorLeft);
+  transform: rotate3d(0, 1, 0, 90deg)translate3d( calc(var(--deep) * -1),0 ,0);
+  transform-origin: 0 0;
+  /*  */
 }
 
 .book .right {    
-  width: 8em;
-  height: 8em;
-  position:absolute;
-  top: 0;
-  left: 0;
-  background-color: rgb(146, 146, 146);
-  transform: rotate3d(0, 1, 0, 80deg)rotate3d(0,0, 1, -8deg);
-  margin-left: -2.3em;
-  margin-top: -0.7em;
+  width: var(--deep);
+  height: var(--height);
+  position:absolute;  
+  background-color: var(--colorRight);
+  transform: rotate3d(0, 1, 0, 90deg)translate3d( calc(var(--deep) * -1),0 ,calc(var(--width) * 1));
+  transform-origin: 0 0;
+  /*  */
+}
+.book .right div {  
+  font-size: 0.5em;
+  padding: 2em 2em;
+  color: white;
 }
 
 </style>
