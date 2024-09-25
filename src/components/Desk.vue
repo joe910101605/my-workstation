@@ -3,18 +3,18 @@ defineProps<{
 }>()
 
 import { computed, ref } from 'vue';
+import Cabinet from './Cabinet.vue';
 
 </script>
 
 <template>
   		<div class="desk">
-			<div class="legs">
+			<!-- <div class="legs">
 				<div class="deskleg leg-back-left"></div>
 				<div class="deskleg leg-back-right"></div>
 				<div class="deskleg leg-front-left"></div>
 				<div class="deskleg leg-front-right"></div>
-			</div>
-			
+			</div> -->			
 			<div class="desktop"></div>
 		</div>
 </template>

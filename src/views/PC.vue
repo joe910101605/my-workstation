@@ -21,6 +21,7 @@ import MonitorTable from '@/components/MonitorTable.vue';
 import Spliter from '@/components/Spliter.vue';
 import Bookshelf from '@/components/Bookshelf.vue';
 import Book from '@/components/Book.vue';
+import Cabinet from '@/components/Cabinet.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -121,6 +122,7 @@ const fontSizeGlobal = ref(0);
   <div class="pc" oncontextmenu="return false">
    
     <template  v-if="!fullScreen">
+        
         <div class="selector">
           <template v-for="(s, key) in switches" :key="key" >            
             <div :class="`selector-item ${s.value ? 'active' : ''}`" @click="handleSwitches(key)"><span></span>{{s.name  }}</div>
@@ -128,6 +130,9 @@ const fontSizeGlobal = ref(0);
         </div>
         <div style="position: absolute;margin-top: -18.5em">
           <Spliter v-if="switches.spliter.value"/>
+        </div>
+        <div style="position:absolute ;margin-top: 25em;margin-left: -34em;">
+          <Cabinet/>
         </div>
         <div style="position: absolute;">
           <Desk  v-if="switches.desk.value"></Desk>
