@@ -22,6 +22,8 @@ import Spliter from '@/components/Spliter.vue';
 import Bookshelf from '@/components/Bookshelf.vue';
 import Book from '@/components/Book.vue';
 import Box from '@/components/Box.vue';
+import Cabinet from '@/components/Cabinet.vue';
+import Mac from '@/components/Mac.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -71,8 +73,10 @@ const fontSizeGlobal = ref(0);
         <!-- <System fontSize="1rem"></System> -->
         
         <Bookshelf></Bookshelf>
-        
+        <!-- <Book/> -->        
         <!-- <Box/> -->
+        <!-- <Cabinet></Cabinet> -->
+        <!-- <Mac></Mac> -->
     
   </div>
 </template>

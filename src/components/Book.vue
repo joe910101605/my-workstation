@@ -39,10 +39,11 @@ defineProps<{
   
   transform-style: preserve-3d;
   perspective:110em;
-  transform: rotate3d(1, 1, 0, -30deg);
+  transform: rotate3d(1, 0, 0, -10deg) rotate3d(0, 1, 0, -10deg);
   /* animation: rotate 3s linear infinite; */
     position: absolute;
-    top:0;
+    top:2.5em;
+    transform-origin: 50% 50%;
     
   }
   @keyframes rotate {

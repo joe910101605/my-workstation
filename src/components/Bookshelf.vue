@@ -3,6 +3,7 @@ import dayjs from 'dayjs';
 import { ref } from 'vue';
 import 'dayjs/locale/zh-cn';
 import Book from './Book.vue';
+import Mac from './Mac.vue';
 
 
 defineProps<{
@@ -16,15 +17,18 @@ defineProps<{
 				<div class="back"></div>
 				<div class="bottom"></div>			
 				<div class="left"></div>
-				<div style="margin-left: 7em;">
+				<div style="margin-left: 10em;">
 					<Book></Book>
 				</div>
 				<div class="spliter1"></div>
-				<div style="margin-left: 17em;">
+				<div style="margin-left: 19em;">
 					<Book></Book>
 				</div>
 				<div class="spliter2"></div>
 				<div class="spliter3"></div>
+				<div style="margin-left: 36em;">
+					<Mac></Mac>
+				</div>
 				<div class="right"></div>
 				<div class="front">
 					<div class="name-card">

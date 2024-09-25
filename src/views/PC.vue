@@ -203,9 +203,12 @@ const fontSizeGlobal = ref(0);
     justify-content: center;
     align-items: center;
     /* background: black; */
+    /* transform-style: preserve-3d; */
 		perspective:110em;
     position: relative;
     font-size: 1rem;    
+    
+    /* transform: rotate3d(1, 0, 0, 60deg); */
   }
 /* } */
 .pc .selector {
