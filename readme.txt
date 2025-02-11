@@ -7,3 +7,5 @@
     npm run electron:dev
 本地打包
     npm run electron:build
+
+    node 版本 19
