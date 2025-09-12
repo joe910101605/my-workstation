@@ -1,11 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-	systemContent: object
+	systemContent: object,
+	systemProps:object,
 }>()
 
 import { computed, ref } from 'vue';
-import imgScreen from '@/assets/imgs/imgScreen.png';
-import imgBlue from '@/assets/imgs/imgBlue.jpg';
 // let currentImage = ref(imgScreen);
 //         function power(e) {
 // 					var image=imgScreen;
@@ -35,12 +34,12 @@ function power() {
 </script>
 
 <template>
-  <div class="monitor">
+  <div class="monitor">	
 			<div class="screen-border1">				
 				<div class="screen-border2">
 					<div class="screen">
 						<!-- <div v-if="powered" class="screen-content"></div> -->
-						<component v-if="powered" :is="systemContent"></component>
+						<component v-if="powered" :is="systemContent" v-bind="systemProps"></component>
 					</div>
 					<div class="logo">D<span class="e">E</span>LL</div>
 					<div class="buttons">

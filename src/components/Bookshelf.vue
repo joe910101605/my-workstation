@@ -5,10 +5,6 @@ import 'dayjs/locale/zh-cn';
 import Book from './Book.vue';
 import Mac from './Mac.vue';
 
-
-defineProps<{
-}>()
-
 </script>
 
 <template>
@@ -116,9 +112,9 @@ defineProps<{
 
 <style scoped>
 	.bookshelf{
-		position: relative;
-		width: 43em;
-		height: 25em;
+		/* position: relative; */
+		/* width: 43em;
+		height: 25em; */
 		/* background-color: #1a1212; */		
 		/* box-shadow: 0 0 10px rgba(0,0,0,0.3); */
 		overflow: hidden;

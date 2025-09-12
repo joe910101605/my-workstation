@@ -1,29 +1,25 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 
-const router = createRouter({
-  history: createWebHashHistory(import.meta.env.BASE_URL),
-  routes: [
-    // {
-    //   path: '/',
-    //   name: 'electron home',
-    //   component: () => import('../views/electron/Home.vue')
-    // },
+const router = createRouter(
     {
-      path: '/',
-      name: 'pc1',
-      component: () => import('../views/PC.vue')
-    },
-    {
-      path: '/pc',
-      name: 'pc',
-      component: () => import('../views/PC.vue')
-    },
-    {
-      path: '/test',
-      name: 'test',
-      component: () => import('../views/Test.vue')
-    }
-  ]
-})
+      history: createWebHashHistory(import.meta.env.BASE_URL),
+      routes: [
+        {
+          path: '/',
+          name: 'home',
+          component: () => import('../views/Workstation.vue')
+        },
+        {
+          path: '/workstation',
+          name: 'workstation',
+          component: () => import('../views/Workstation.vue')
+        },
+        {
+          path: '/test',
+          name: 'test',
+          component: () => import('../views/Test.vue')
+        }
+      ]
+    })
 
 export default router

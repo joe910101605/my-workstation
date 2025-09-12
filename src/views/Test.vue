@@ -25,6 +25,7 @@ import Box from '@/components/Box.vue';
 import Mac from '@/components/Mac.vue';
 import Cabinet from '@/components/Cabinet.vue';
 import CabinetDrawer from '@/components/CabinetDrawer.vue';
+import Thermometer from '@/components/Thermometer.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -77,8 +78,9 @@ const fontSizeGlobal = ref(0);
         <!-- <Book/> -->        
         <!-- <Box/> -->
         <!-- <Mac></Mac> -->
-        <Cabinet></Cabinet>
+        <!-- <Cabinet></Cabinet> -->
         <!-- <CabinetDrawer></CabinetDrawer> -->
+        <Thermometer></Thermometer>
     
   </div>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 defineProps<{
-	systemContent:object
+	systemContent:object,
+	systemProps:object,
 }>()
 
 import { computed, ref } from 'vue';
@@ -17,7 +18,7 @@ function power() {
   		<div class="note-book">
 			<div class="cover">			
 				<div class="camara"></div>			
-				<component v-if="powered" :is="systemContent"></component>		
+				<component v-if="powered" :is="systemContent" v-bind="systemProps"></component>		
 				<div v-else class="poweroff"></div>
 			</div>			
 			<div class="under">
@@ -31,8 +32,8 @@ function power() {
 
 <style scoped>
 	.note-book {
-		width: 100%;
-		height: 100%;
+		/* width: 100%;
+		height: 100%; */
 		overflow: hidden;
 		font-size: 1em;
 		display: flex;
