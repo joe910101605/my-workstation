@@ -34,10 +34,10 @@ npm run build
 
 npm start
 
-访问 /pc
+访问 /
 
 
-## 项目分析总结
+## 项目结构总结
 这是一个使用Vue 3 + TypeScript + Electron开发的模拟3D工作站界面应用程序，具有以下特点：
 
 ### 技术栈

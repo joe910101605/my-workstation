@@ -6,28 +6,33 @@ import Desk from '@/components/Desk.vue';
 import Mouse from '@/components/Mouse.vue';
 import MouseMat from '@/components/MouseMat.vue';
 import System from '@/components/System.vue';
-import { h, onMounted, ref } from 'vue';
-import SystemDeskopItem from '@/components/SystemDeskopItem.vue';
-import IconChrome from '@/components/icons/IconChrome.vue';
-import IconNotepad from '@/components/icons/IconNotepad.vue';
-import browserContent from '@/components/app/BrowserContent.vue';
+import {  onMounted, ref } from 'vue';
 import Notebook from '@/components/Notebook.vue';
 import Cup from '@/components/Cup.vue';
 import ElectricFan from '@/components/ElectricFan.vue';
-import PopMenu from '@/components/PopMenu.vue';
 import Phone from '@/components/Phone.vue';
-import type { sys } from 'typescript';
 import PhoneTable from '@/components/PhoneTable.vue';
 import MonitorTable from '@/components/MonitorTable.vue';
 import Spliter from '@/components/Spliter.vue';
 import Bookshelf from '@/components/Bookshelf.vue';
-import Book from '@/components/Book.vue';
 import Cabinet from '@/components/Cabinet.vue';
 import Thermometer from '@/components/Thermometer.vue';
+
+// 定义组件配置项的接口
+interface ComponentConfig {
+  key: string;
+  visible: boolean;
+  name: string;
+  content?: any; // 组件内容
+  props?: Record<string, any>; // 组件属性
+  events?: Record<string, string>; // 组件事件
+  style?: Record<string, string>; // CSS样式，改为可选
+}
+
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
-  // console.log(keys);
+  console.log(keys);
 }
 
 onMounted(() => {
@@ -44,11 +49,11 @@ onMounted(() => {
 const fontSizeGlobal = ref(0);
 
     function handleResize() {
-			
-			// 设置根元素的字体大小
+            
+		// 设置根元素的字体大小
       const fontSize=window.innerWidth / 100;
-			fontSizeGlobal.value=fontSize;
-			document.documentElement.style.setProperty('font-size', fontSize+'px');
+		fontSizeGlobal.value=fontSize;
+		document.documentElement.style.setProperty('font-size', fontSize+'px');
 
 		}
     
@@ -69,7 +74,7 @@ const fontSizeGlobal = ref(0);
     }
 
     // 组件配置数组
-const componentsConfig = ref([ 
+const componentsConfig = ref<ComponentConfig[]>([ 
   {
     key: 'all', 
     visible: true,
@@ -281,7 +286,7 @@ const componentsConfig = ref([
     <template  v-if="!fullScreen">
         
         <div class="selector">
-          <template v-for="({visible,key,name},idx) in componentsConfig" :key="key" >            
+          <template v-for="({visible,key,name}) in componentsConfig" :key="key" >
             <div :class="`selector-item ${visible ? 'active' : ''}`" @click="handleSwitches(key)"><span></span>{{name  }}</div>
           </template>
         </div>
