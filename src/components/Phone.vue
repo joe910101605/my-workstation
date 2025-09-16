@@ -21,7 +21,7 @@ function power(){
 	if(!props.isPower&&powered.value){
 		setTimeout(() => {
 			powered.value=false;
-		}, 3000);
+		}, 5000);
 	}
 }
 </script>

@@ -165,10 +165,10 @@ const componentsConfig = ref<ComponentConfig[]>([
     },
     style: {
       position: 'absolute',
-      left: '16.5em',
-      top: '24.5em',
+      left: '16em',
+      top: '23.5em',
       scale: '0.5',
-      transform: 'rotate3d(1, 1, 1, 71deg) rotateX(14deg) rotateY(326deg) rotateZ(310deg)'
+      transform: 'rotate(336deg) rotateY(56deg)'
     }
   },
   {
