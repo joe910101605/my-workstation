@@ -17,6 +17,7 @@ import Spliter from '@/components/Spliter.vue';
 import Bookshelf from '@/components/Bookshelf.vue';
 import Cabinet from '@/components/Cabinet.vue';
 import Thermometer from '@/components/Thermometer.vue';
+import PowerStrip from '@/components/PowerStrip.vue';
 
 // 定义组件配置项的接口
 interface ComponentConfig {
@@ -172,6 +173,19 @@ const componentsConfig = ref<ComponentConfig[]>([
     }
   },
   {
+    key: 'powerStrip',
+    visible: true,
+    name: '插排',
+    content: PowerStrip,
+    style: {
+      position: 'absolute',
+      top:'9em',
+      left: '31em',
+      scale: '0.40',
+      // transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
+    }
+  },
+  {
     key: 'monitorTable',
     visible: true,
     name: '显示器桌',
@@ -179,6 +193,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     style: {
       position: 'absolute',
       top: '28em',
+      left: '33em',
       scale: '0.8'
     }
   },
@@ -193,7 +208,21 @@ const componentsConfig = ref<ComponentConfig[]>([
     },
     style: {
       position: 'absolute',
-      top: '2em'
+      top: '2em',
+      left: '37em',
+    }
+  },
+  {
+    key: 'thermometer',
+    visible: true,
+    name: '温度计',
+    content: Thermometer,
+    style: {
+      position: 'absolute',
+      top:'21em',
+      left: '60em',
+      scale: '0.30',
+      transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
     }
   },
   {
@@ -203,8 +232,8 @@ const componentsConfig = ref<ComponentConfig[]>([
     content: Cup,
     style: {
       position: 'absolute',
-      left: '67em',
       top: '23em',
+      left: '70em',
       scale: '0.8'
     }
   },
@@ -263,19 +292,6 @@ const componentsConfig = ref<ComponentConfig[]>([
       top: '32em',
       scale: '0.4',
       transform: 'rotateX(32deg)'
-    }
-  },
-  {
-    key: 'thermometer',
-    visible: true,
-    name: '温度计',
-    content: Thermometer,
-    style: {
-      position: 'absolute',
-      top:'21em',
-      left: '56em',
-      scale: '0.30',
-      transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
     }
   }
 ]);

@@ -26,6 +26,7 @@ import Mac from '@/components/Mac.vue';
 import Cabinet from '@/components/Cabinet.vue';
 import CabinetDrawer from '@/components/CabinetDrawer.vue';
 import Thermometer from '@/components/Thermometer.vue';
+import PowerStrip from '@/components/PowerStrip.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -80,8 +81,8 @@ const fontSizeGlobal = ref(0);
         <!-- <Mac></Mac> -->
         <!-- <Cabinet></Cabinet> -->
         <!-- <CabinetDrawer></CabinetDrawer> -->
-        <Thermometer></Thermometer>
-    
+<!--        <Thermometer></Thermometer>-->
+        <PowerStrip/>
   </div>
 </template>
 
