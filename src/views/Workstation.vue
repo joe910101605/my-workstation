@@ -88,7 +88,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     content: Spliter, 
     style: {
       position: 'absolute',
-      top: '12em',
+      top: '8em',
       left: '15em'
     }
   },
@@ -121,9 +121,9 @@ const componentsConfig = ref<ComponentConfig[]>([
     content: Bookshelf,
     style: {
       position: 'absolute',
-      top: '12em',
-      left: '-12em',
-      scale: '0.5' // 注意：scale是CSS transform的属性，这里为了简洁暂直接写，实际推荐用transform
+      top: '6em',
+      left: '-10em',
+      scale: '0.55' // 注意：scale是CSS transform的属性，这里为了简洁暂直接写，实际推荐用transform
     }
   },
   {
@@ -179,10 +179,22 @@ const componentsConfig = ref<ComponentConfig[]>([
     content: PowerStrip,
     style: {
       position: 'absolute',
-      top:'9em',
-      left: '31em',
+      top:'2em',
+      left: '34em',
       scale: '0.40',
       // transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
+    }
+  },
+  {
+    key: 'cup',
+    visible: true,
+    name: '杯子',
+    content: Cup,
+    style: {
+      position: 'absolute',
+      top: '25em',
+      left: '75em',
+      scale: '0.8'
     }
   },
   {
@@ -193,7 +205,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     style: {
       position: 'absolute',
       top: '28em',
-      left: '33em',
+      left: '37em',
       scale: '0.8'
     }
   },
@@ -209,7 +221,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     style: {
       position: 'absolute',
       top: '2em',
-      left: '37em',
+      left: '42em',
     }
   },
   {
@@ -220,21 +232,9 @@ const componentsConfig = ref<ComponentConfig[]>([
     style: {
       position: 'absolute',
       top:'21em',
-      left: '60em',
+      left: '64em',
       scale: '0.30',
-      transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
-    }
-  },
-  {
-    key: 'cup',
-    visible: true,
-    name: '杯子',
-    content: Cup,
-    style: {
-      position: 'absolute',
-      top: '23em',
-      left: '70em',
-      scale: '0.8'
+      // transform: 'rotateX(334deg) rotateY(348deg) rotateZ(354deg)'
     }
   },
   {

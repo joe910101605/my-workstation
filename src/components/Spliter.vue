@@ -22,7 +22,7 @@ defineProps<{
 <style scoped>
 	.spliter{
 		width: 69em;
-		height: 11em;
+		height: 15em;
 		background-color: rgb(218, 214, 214);
 		box-shadow: 0 0.3em 0.3em 0 rgb(0, 0, 0,30%);
 		border-radius: 2em 2em 0 0;
