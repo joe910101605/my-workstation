@@ -27,6 +27,7 @@ import Cabinet from '@/components/Cabinet.vue';
 import CabinetDrawer from '@/components/CabinetDrawer.vue';
 import Thermometer from '@/components/Thermometer.vue';
 import PowerStrip from '@/components/PowerStrip.vue';
+import NotebookTable from '@/components/NotebookTable.vue';
 const system = ref({} as object);
 const fullScreen = ref(false);
 function keyChange(keys: number[]) {
@@ -82,7 +83,8 @@ const fontSizeGlobal = ref(0);
         <!-- <Cabinet></Cabinet> -->
         <!-- <CabinetDrawer></CabinetDrawer> -->
 <!--        <Thermometer></Thermometer>-->
-        <PowerStrip/>
+<!--        <PowerStrip/>-->
+        <NotebookTable/>
   </div>
 </template>
 

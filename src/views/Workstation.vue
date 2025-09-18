@@ -7,6 +7,7 @@ import Mouse from '@/components/Mouse.vue';
 import MouseMat from '@/components/MouseMat.vue';
 import System from '@/components/System.vue';
 import {  onMounted, ref } from 'vue';
+import NotebookTable from '@/components/NotebookTable.vue';
 import Notebook from '@/components/Notebook.vue';
 import Cup from '@/components/Cup.vue';
 import ElectricFan from '@/components/ElectricFan.vue';
@@ -77,15 +78,15 @@ const fontSizeGlobal = ref(0);
     // 组件配置数组
 const componentsConfig = ref<ComponentConfig[]>([ 
   {
-    key: 'all', 
+    key: 'all',
     visible: true,
     name: '全部'
   },
   {
-    key: 'spliter', 
+    key: 'spliter',
     visible: true,
-    name: '分割板', 
-    content: Spliter, 
+    name: '分割板',
+    content: Spliter,
     style: {
       position: 'absolute',
       top: '8em',
@@ -93,7 +94,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     }
   },
   {
-    key: 'cabinet', 
+    key: 'cabinet',
     visible: true,
     name: '柜子',
     content: Cabinet,
@@ -127,6 +128,18 @@ const componentsConfig = ref<ComponentConfig[]>([
     }
   },
   {
+    key: 'notebookTable',
+    visible: true,
+    name: '笔记本支架',
+    content: NotebookTable,
+    style: {
+      position: 'absolute',
+      left: '3em',
+      top: '23em',
+      scale: '1.4'
+    }
+  },
+  {
     key: 'notebook',
     visible: true,
     name: '笔记本',
@@ -140,7 +153,7 @@ const componentsConfig = ref<ComponentConfig[]>([
       top: '9em',
       left: '3em',
       scale: '0.7',
-      transform: 'rotateZ(-10deg)'
+      transform: 'rotateZ(348deg)'
     }
   },
   {
@@ -258,7 +271,7 @@ const componentsConfig = ref<ComponentConfig[]>([
       full: true
     },
     events: {
-      change: 'keyChange' 
+      change: 'keyChange'
     },
     style: {
       position: 'absolute',
@@ -269,7 +282,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     }
   },
   {
-    key: 'mouseMat', 
+    key: 'mouseMat',
     visible: true,
     name: '鼠标垫',
     content: MouseMat,
@@ -282,7 +295,7 @@ const componentsConfig = ref<ComponentConfig[]>([
     }
   },
   {
-    key: 'mouse', 
+    key: 'mouse',
     visible: true,
     name: '鼠标',
     content: Mouse,
