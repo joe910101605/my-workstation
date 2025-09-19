@@ -90,3 +90,6 @@ npm start
 - 支持Electron打包，可作为桌面应用运行
 - 支持自定义显示/隐藏各组件，提供灵活的界面配置
 这个项目展示了Vue 3与TypeScript在创建交互式3D界面和模拟操作系统方面的应用潜力，同时结合Electron实现了跨平台的桌面应用能力。
+
+![图片描述](public/image.jpg "原景图")
+![图片描述](public/image1.jpg "虚拟图")
