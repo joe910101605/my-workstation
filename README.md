@@ -41,6 +41,7 @@ npm start
 这是一个使用Vue 3 + TypeScript + Electron开发的模拟3D工作站界面应用程序，具有以下特点：
 
 ### 技术栈
+- Node 版本：  22
 - 前端框架 ：Vue 3 + TypeScript
 - 构建工具 ：Vite
 - UI组件库 ：Element Plus
